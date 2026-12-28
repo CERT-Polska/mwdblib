@@ -91,8 +91,9 @@ class InternalError(MWDBError):
 
 class GatewayError(MWDBError):
     """
-    Bad Gateway or Gateway Timeout. It is serious but usually temporary,
-    can be caused by new version deploy or lack of resources.
+    Bad Gateway, Gateway Timeout or Service Unavailable. It is serious
+    but usually temporary, can be caused by new version deploy,
+    temporary overload or lack of resources.
     """
 
 
@@ -237,6 +238,7 @@ def map_http_error(http_error: requests.exceptions.HTTPError) -> MWDBError:
         return LimitExceededError(http_error=http_error)
     elif http_error.response.status_code in [
         requests.codes.bad_gateway,
+        requests.codes.service_unavailable,
         requests.codes.gateway_timeout,
     ]:
         return GatewayError(http_error=http_error)

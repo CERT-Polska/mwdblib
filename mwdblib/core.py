@@ -44,7 +44,7 @@ class MWDB:
         If ``True``, library will transparently handle them by sleeping
         for a specified duration. Default is ``True``.
     :param retry_on_downtime: If ``True``, requests will be automatically retried
-        after ``downtime_timeout`` seconds on HTTP 502/504 and ConnectionError.
+        after ``downtime_timeout`` seconds on HTTP 502/503/504 and ConnectionError.
         Default is ``False``.
     :param max_downtime_retries: Number of retries caused by temporary downtime
     :param downtime_timeout: How long we need to wait between retries (in seconds).
@@ -82,6 +82,9 @@ class MWDB:
 
     .. versionadded:: 4.4.0
        Added ``autologin`` option.
+
+    .. versionchanged:: 4.9.0
+       HTTP 503 responses are also retried in the :attr:`retry_on_downtime` mode.
 
     Usage example:
 
