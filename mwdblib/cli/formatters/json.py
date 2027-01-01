@@ -9,12 +9,18 @@ class JSONFormatter(ObjectFormatter):
             yield json.dumps(obj.data)
 
     def format_file_detailed(self, file):
+        if "file_name" not in file.data or "parents" not in file.data:
+            file._load()
         return json.dumps(file.data)
 
     def format_config_detailed(self, config):
+        if "cfg" not in config.data or "parents" not in config.data:
+            config._load()
         return json.dumps(config.data)
 
     def format_blob_detailed(self, blob):
+        if "blob_name" not in blob.data or "parents" not in blob.data:
+            blob._load()
         return json.dumps(blob.data)
 
     def format_shares_list(self, shares):
